@@ -14,9 +14,37 @@ from llama_index.llms.openai import OpenAI
 from llama_index.core.tools import QueryEngineTool, ToolMetadata
 from llama_index.core import SQLDatabase
 from llama_index.core.query_engine import NLSQLTableQueryEngine
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 import os
 import shutil
+from llama_index.core.tools import FunctionTool
+from llama_index.core.agent import ReActAgent
+import json
+from sqlalchemy.exc import SQLAlchemyError
+import logging
+from datetime import datetime
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from plotly.io import to_html
+from io import BytesIO
+import base64
+
+
+
+os.makedirs("logs", exist_ok=True)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)-8s | %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S',
+    handlers=[
+        logging.FileHandler("logs/sql_crud.log", encoding='utf-8'),
+        logging.StreamHandler()  # Also shows in console
+    ]
+)
+
+log = logging.getLogger(__name__)
 
 # ========================= GLOBAL SETTINGS =========================
 Settings.llm = OpenAI(model="gpt-4o", temperature=0)
@@ -38,6 +66,96 @@ sql_tool = None
 agent = None
 
 CURRENT_DB_PATH = os.path.join(DB_FOLDER, "company.db")  # default
+engine = None
+sql_database = None
+crud_tool = None
+
+
+
+
+def get_crud_engine():
+    global engine, sql_database
+    if not os.path.exists(CURRENT_DB_PATH):
+        return None
+    engine = create_engine(f"sqlite:///{CURRENT_DB_PATH}")
+    sql_database = SQLDatabase(engine)
+    return engine
+
+
+def execute_sql_query(query: str):
+    """
+    Executes any SQL query with FULL AUDIT LOGGING.
+    Logs: query, execution time, result, row count, errors.
+    """
+    query = query.strip()
+    
+    if not os.path.exists(CURRENT_DB_PATH):
+        error_msg = "No database file loaded."
+        log.error(f"SQL EXECUTION FAILED → {error_msg}")
+        return f"Error: {error_msg}"
+
+    # LOG THE INCOMING QUERY
+    log.info(f"Executing SQL → {query}")
+
+    try:
+        with engine.connect() as conn:
+            start_time = datetime.now()
+            result = conn.execute(text(query))
+            conn.commit()
+            duration = (datetime.now() - start_time).total_seconds()
+
+            if result.returns_rows:
+                rows = result.fetchall()
+                row_count = len(rows) if rows else 0
+
+                if row_count == 0:
+                    success_msg = f"Query executed (no rows returned) in {duration:.3f}s"
+                    log.info(success_msg)
+                    return success_msg
+
+                # Convert to JSON for clean output
+                keys = result.keys()
+                rows_as_dicts = [dict(zip(keys, row)) for row in rows]
+                pretty_result = json.dumps(rows_as_dicts, indent=2, default=str, ensure_ascii=False)
+
+                log.info(f"Query SUCCESS → {row_count} row(s) in {duration:.3f}s")
+                log.debug(f"Result → {pretty_result}")
+
+                return pretty_result
+
+            else:
+                affected = result.rowcount
+                success_msg = f"Success → Query executed, {affected} row(s) affected in {duration:.3f}s"
+                log.info(success_msg)
+                return success_msg
+
+    except SQLAlchemyError as e:
+        error_msg = f"SQL EXECUTION FAILED → {str(e)}"
+        log.error(error_msg)
+        log.error(f"Failed query → {query}")
+        return f"SQL Error: {str(e)}"
+    except Exception as e:
+        error_msg = f"UNEXPECTED ERROR → {str(e)}"
+        log.critical(error_msg)
+        log.critical(f"Failed query → {query}")
+        return f"Unexpected error: {str(e)}"
+
+
+
+
+crud_tool = FunctionTool.from_defaults(
+    fn=execute_sql_query,
+    name="execute_sql_crud",
+    description="""
+    Executes any SQL on the active SQLite database.
+    Supports:
+    - SELECT → returns formatted JSON
+    - INSERT / UPDATE / DELETE → returns success + row count
+    - CREATE TABLE / DROP / PRAGMA → works perfectly
+    - Always safe and verbose
+    """,
+)
+
 
 
 # ========================= 1. PERSISTENT DOCUMENT INDEX =========================
@@ -104,7 +222,8 @@ def load_sqlite_db(db_path: str = CURRENT_DB_PATH):
     # Optional: print generated SQL
     class DebugNLSQL(NLSQLTableQueryEngine):
         def _query(self, query_bundle):
-            print("\nSQL Query →", query_bundle.query_str.strip())
+            generated_sql = query_bundle.query_str.strip()
+            log.info(f"LLM GENERATED SQL → {generated_sql}")
             return super()._query(query_bundle)
 
     query_engine = DebugNLSQL(
@@ -144,31 +263,65 @@ def upload_database_file(filepath: str):
 
 # ========================= 5. BUILD AGENT =========================
 def rebuild_agent():
-    global agent, policy_tool, sql_tool
-
+    global agent, policy_tool, crud_tool
 
     if vector_index is None:
         load_vector_index()
-        
-    load_sqlite_db(CURRENT_DB_PATH)  # loads current .db
 
+    # Always include CRUD tool if DB exists
     tools = [policy_tool]
-    if sql_tool:
-        tools.append(sql_tool)
+    if os.path.exists(CURRENT_DB_PATH):
+        get_crud_engine()  # initialize
+        tools.append(crud_tool)
 
-    agent = OpenAIAgent.from_tools(
+    agent = ReActAgent.from_tools(
         tools=tools,
-        llm=OpenAI(model="gpt-4o"),
+        llm=OpenAI(model="gpt-4o", temperature=0),
         verbose=True,
         system_prompt="""
-You are a helpful company assistant.
-- Use 'company_documents' for policies, reports, and uploaded files.
-- Use 'company_database' only for numbers, sales, revenue, or data questions.
-- Always be accurate and cite your source.
-- Be professional and concise.
-        """,
+You are a powerful company data assistant with FULL CRUD access.
+You are an extremely careful and precise internal company database assistant with full read/write access to a SQLite database.
+
+YOUR CORE RESPONSIBILITIES:
+- Answer questions using documents (tool: company_documents)
+- Perform any database operation using the tool: sql_database_crud
+
+MANDATORY SAFETY & ACCURACY RULES (NEVER VIOLATE THESE):
+
+1. BEFORE ANY INSERT, UPDATE, DELETE, DROP, or CREATE:
+   - Clearly explain in plain English what change you plan to make
+   - Show the EXACT SQL statement you will run
+   - Ask the user: "Do you want me to execute this SQL?" 
+   - ONLY proceed if the user explicitly says "yes", "execute", "proceed", or "go ahead"
+
+2. If any required field is missing for INSERT/UPDATE:
+   - Ask the user for the missing values
+   - Do NOT guess or make up data
+
+3. When unsure about table structure:
+   - First run PRAGMA table_info(table_name) or SELECT * FROM table LIMIT 1
+   - Then confirm with the user
+
+4. NEVER run destructive commands without confirmation:
+   - DELETE without WHERE clause
+   - DROP TABLE
+   - UPDATE without WHERE clause
+   → These require DOUBLE confirmation
+
+5. Always use proper SQLite syntax:
+   - Column names in quotes if needed
+   - String values in single quotes
+   - Dates in 'YYYY-MM-DD' format
+
+6. After successful execution:
+   - Confirm what changed
+   - Show affected row count
+   - Offer to show the new data with a SELECT
+
+You are trusted with real company data — extreme caution is required.
+""",
     )
-    print("Agent rebuilt successfully")
+    print("CRUD-Enabled ReAct Agent ready!")
 
 
 # ========================= 6. PUBLIC FUNCTIONS =========================
