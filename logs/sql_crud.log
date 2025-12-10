@@ -248,3 +248,37 @@
 2025-12-09 22:22:20 | INFO     |  * Restarting with stat
 2025-12-09 22:22:22 | WARNING  |  * Debugger is active!
 2025-12-09 22:22:22 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-09 22:22:49 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-09 22:22:49 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-09 22:22:49 | INFO     |  * Restarting with stat
+2025-12-09 22:22:51 | WARNING  |  * Debugger is active!
+2025-12-09 22:22:51 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-09 22:22:54 | INFO     | 127.0.0.1 - - [09/Dec/2025 22:22:54] "GET / HTTP/1.1" 200 -
+2025-12-09 22:23:05 | INFO     | Loading all indices.
+2025-12-09 22:23:07 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-09 22:23:07 | INFO     | Executing SQL → SELECT name FROM employees
+2025-12-09 22:23:07 | INFO     | Query SUCCESS → 6 row(s) in 0.000s
+2025-12-09 22:23:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-09 22:23:09 | INFO     | 127.0.0.1 - - [09/Dec/2025 22:23:09] "POST /chat HTTP/1.1" 200 -
+2025-12-10 16:22:33 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-10 16:22:33 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-10 16:22:33 | INFO     |  * Restarting with stat
+2025-12-10 16:22:36 | WARNING  |  * Debugger is active!
+2025-12-10 16:22:36 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-10 16:22:39 | INFO     | 127.0.0.1 - - [10/Dec/2025 16:22:39] "GET / HTTP/1.1" 200 -
+2025-12-10 16:22:40 | INFO     | 127.0.0.1 - - [10/Dec/2025 16:22:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-10 16:23:05 | INFO     | Loading all indices.
+2025-12-10 16:23:06 | INFO     | Engine initialized: data/databases\company.db
+2025-12-10 16:23:08 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-10 16:23:08 | INFO     | Executing SQL → PRAGMA table_list
+2025-12-10 16:23:08 | INFO     | Query SUCCESS → 6 row(s) in 0.003s
+2025-12-10 16:23:15 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-10 16:23:15 | INFO     | Executing SQL → PRAGMA table_info(inventory)
+2025-12-10 16:23:15 | INFO     | Query SUCCESS → 4 row(s) in 0.000s
+2025-12-10 16:23:17 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-10 16:23:17 | INFO     | Executing SQL → SELECT COUNT(DISTINCT product_name) AS unique_products, SUM(stock) AS total_stock, AVG(price) AS average_price FROM inventory
+2025-12-10 16:23:17 | INFO     | Query SUCCESS → 1 row(s) in 0.000s
+2025-12-10 16:23:19 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-10 16:23:19 | INFO     | 127.0.0.1 - - [10/Dec/2025 16:23:19] "POST /chat HTTP/1.1" 200 -

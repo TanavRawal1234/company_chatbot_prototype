@@ -73,6 +73,16 @@ crud_tool = None
 
 
 
+def init_db_engine():
+    global engine
+    if not os.path.exists(CURRENT_DB_PATH):
+        engine = None
+        return False
+    engine = create_engine(f"sqlite:///{CURRENT_DB_PATH}")
+    log.info(f"Engine initialized: {CURRENT_DB_PATH}")
+    return True
+
+
 def get_crud_engine():
     global engine, sql_database
     if not os.path.exists(CURRENT_DB_PATH):
@@ -147,12 +157,12 @@ crud_tool = FunctionTool.from_defaults(
     fn=execute_sql_query,
     name="execute_sql_crud",
     description="""
-    Executes any SQL on the active SQLite database.
-    Supports:
-    - SELECT → returns formatted JSON
-    - INSERT / UPDATE / DELETE → returns success + row count
-    - CREATE TABLE / DROP / PRAGMA → works perfectly
-    - Always safe and verbose
+    Full access to the company SQLite database.
+    Use this for:
+    - Any data analysis (SELECT queries)
+    - INSERT, UPDATE, DELETE, CREATE TABLE
+    - Schema exploration (PRAGMA, SELECT * FROM table LIMIT 5)
+    Returns real data in JSON format.
     """,
 )
 
@@ -263,15 +273,14 @@ def upload_database_file(filepath: str):
 
 # ========================= 5. BUILD AGENT =========================
 def rebuild_agent():
-    global agent, policy_tool, crud_tool
-
+    global agent
     if vector_index is None:
         load_vector_index()
 
-    # Always include CRUD tool if DB exists
+    init_db_engine()
+
     tools = [policy_tool]
-    if os.path.exists(CURRENT_DB_PATH):
-        get_crud_engine()  # initialize
+    if engine:
         tools.append(crud_tool)
 
     agent = ReActAgent.from_tools(
@@ -279,12 +288,13 @@ def rebuild_agent():
         llm=OpenAI(model="gpt-4o", temperature=0),
         verbose=True,
         system_prompt="""
-You are a powerful company data assistant with FULL CRUD access.
+You are a powerful company data assistant and analyst with FULL CRUD access.
 You are an extremely careful and precise internal company database assistant with full read/write access to a SQLite database.
 
 YOUR CORE RESPONSIBILITIES:
 - Answer questions using documents (tool: company_documents)
 - Perform any database operation using the tool: sql_database_crud
+- ANALYZE retrieved data: Provide insights, trends, and summaries, not just raw rows.
 
 MANDATORY SAFETY & ACCURACY RULES (NEVER VIOLATE THESE):
 
@@ -317,6 +327,10 @@ MANDATORY SAFETY & ACCURACY RULES (NEVER VIOLATE THESE):
    - Confirm what changed
    - Show affected row count
    - Offer to show the new data with a SELECT
+
+7. DATA ANALYSIS:
+   - When asked a question involving data, always provide a brief analysis of the results.
+   - Highlight key metrics, outliers, or patterns.
 
 You are trusted with real company data — extreme caution is required.
 """,
