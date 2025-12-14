@@ -72,12 +72,33 @@ def chat():
 
     try:
         reply = answer_query(user_message)
+        
+        # Better detection for Plotly visualizations
+        # Check for multiple Plotly indicators
+        has_plotly_script = 'plotly' in reply.lower() and '<script' in reply
+        has_plotly_div = 'plotly-graph-div' in reply
+        has_viz_markers = '<div>' in reply and '</script>' in reply
+        
+        has_visualization = has_plotly_script or has_plotly_div or has_viz_markers
+        
+        # Log for debugging
+        print(f"Visualization detected: {has_visualization}")
+        if has_visualization:
+            print(f"Reply contains Plotly elements")
+        
+        return jsonify({
+            "reply": reply,
+            "has_visualization": has_visualization
+        })
+        
     except Exception as e:
         print("Error during query:", e)
-        reply = "Sorry, I encountered an error. Please try again."
-
-    return jsonify({"reply": reply})
-
+        import traceback
+        traceback.print_exc()
+        return jsonify({
+            "reply": "Sorry, I encountered an error. Please try again.",
+            "has_visualization": False
+        })
 
 # ====================== OPTIONAL: FORCE REBUILD ======================
 @app.route("/rebuild", methods=["POST"])

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>CompanyGPT</title>
+    <title>CompanyGPT - Enhanced Analytics</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+        * { box-sizing: border-box; }
         body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; margin:0; height:100vh; display:flex; overflow: hidden; }
         
         /* Sidebar */
@@ -15,16 +16,67 @@
         
         #header { background:white; border-bottom:1px solid #ddd; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.05); z-index: 10; }
         #header h1 { margin:0; font-size: 1.4rem; color:#222; font-weight: 600; }
-        #toggle-sidebar { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #555; }
+        #header .subtitle { font-size: 0.85rem; color: #666; margin-top: 2px; }
+        #toggle-sidebar { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #555; padding: 8px; border-radius: 8px; transition: background 0.2s; }
+        #toggle-sidebar:hover { background: #f0f0f0; }
 
         #chat { flex:1; overflow-y:auto; padding:20px; width:100%; box-sizing: border-box; background: #f9fbfc; }
-        .message { margin:15px 0; padding:14px 20px; border-radius:22px; max-width:82%; line-height:1.6; word-wrap: break-word; }
+        .message { margin:15px 0; padding:14px 20px; border-radius:22px; max-width:85%; line-height:1.6; word-wrap: break-word; }
         .user { background:#007bff; color:white; align-self:flex-end; margin-left:auto; border-bottom-right-radius:6px; box-shadow: 0 2px 8px rgba(0,123,255,0.3); }
         .bot { background:#e9ecef; color:#1a1a1a; align-self:flex-start; border-bottom-left-radius:6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         
+        /* Visualization container - CRITICAL STYLING */
+        .visualization-container { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            margin: 15px 0; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            max-width: 95%;
+            width: 100%;
+        }
+        
+        /* Make Plotly divs visible */
+        .plotly-graph-div {
+            width: 100% !important;
+            height: 500px !important;
+        }
+        
+        /* JSON/Stats display */
+        .stats-container {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
         #input-area { padding:18px; background:white; border-top:1px solid #ddd; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
-        input[type="text"] { width:100%; padding:16px 20px; border:1px solid #ddd; border-radius:32px; font-size:16px; outline:none; box-sizing: border-box; transition: all 0.2s; }
+        .input-wrapper { display: flex; gap: 10px; align-items: center; }
+        input[type="text"] { flex: 1; padding:16px 20px; border:1px solid #ddd; border-radius:32px; font-size:16px; outline:none; transition: all 0.2s; }
         input[type="text"]:focus { border-color: #007bff; box-shadow: 0 0 0 3px rgba(0,123,255,0.15); }
+        
+        .send-btn { 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            width: 48px; 
+            height: 48px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+        }
+        .send-btn:hover { background: #0056b3; transform: scale(1.05); }
+        .send-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
 
         /* Sidebar Sections */
         .section { margin-bottom: 28px; padding: 18px; background: #f8f9fa; border-radius: 12px; border: 1px solid #e2e8f0; }
@@ -58,10 +110,35 @@
             background: #e6f7ff; border: 1px solid #91d5ff; padding: 12px 16px; border-radius: 10px; 
             font-size: 0.95rem; margin-top: 16px; color: #0868a7;
         }
+        
+        .example-queries {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border: 1px solid #ffc107;
+        }
+        .example-queries h4 { margin: 0 0 10px 0; color: #856404; font-size: 0.95rem; }
+        .example-queries ul { margin: 0; padding-left: 20px; }
+        .example-queries li { margin: 5px 0; font-size: 0.85rem; color: #856404; cursor: pointer; }
+        .example-queries li:hover { text-decoration: underline; }
+        
+        /* Loading indicator */
+        .loading { display: inline-block; }
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
 
         @media (max-width: 768px) {
             #sidebar { width: 100%; position: absolute; height: 100%; z-index: 100; margin-left: -100%; }
             #sidebar:not(.hidden) { margin-left: 0; }
+            .message { max-width: 95%; }
         }
     </style>
 </head>
@@ -73,7 +150,7 @@
 
     <!-- Upload Document Section -->
     <div class="section">
-        <h3>Upload Document</h3>
+        <h3>📄 Upload Document</h3>
         <div class="upload-area" id="docDropArea">
             <p style="margin: 0 0 12px 0; color: #718096;">.txt, .pdf, .docx, .csv</p>
             <input type="file" id="docUpload" accept=".txt,.pdf,.docx,.csv" style="display: none;">
@@ -84,7 +161,7 @@
 
     <!-- Upload Database Section -->
     <div class="section">
-        <h3>Upload Database (.db)</h3>
+        <h3>🗄️ Upload Database (.db)</h3>
         <div class="upload-area" id="dbDropArea">
             <p style="margin: 0 0 12px 0; color: #718096;">Upload a new SQLite database file</p>
             <input type="file" id="dbUpload" accept=".db,.sqlite,.sqlite3" style="display: none;">
@@ -97,38 +174,64 @@
             <span id="activeDbName">company.db</span>
         </div>
     </div>
+    
+    <!-- Example Queries -->
+    <div class="example-queries">
+        <h4>💡 Try These Queries:</h4>
+        <ul>
+            <li onclick="askExample('Show me sales trends over time as a line chart')">Show me sales trends over time as a line chart</li>
+            <li onclick="askExample('Analyze the correlation between revenue and expenses')">Analyze the correlation between revenue and expenses</li>
+            <li onclick="askExample('Create a bar chart comparing top 10 products by revenue')">Create a bar chart comparing top 10 products by revenue</li>
+            <li onclick="askExample('What are the statistical insights from our sales data?')">What are the statistical insights from our sales data?</li>
+        </ul>
+    </div>
 </div>
 
 <!-- Main Chat -->
 <div id="main">
     <div id="header">
-        <button id="toggle-sidebar" onclick="toggleSidebar()">Menu</button>
-        <h1>CompanyGPT</h1>
+        <button id="toggle-sidebar" onclick="toggleSidebar()">☰</button>
+        <div>
+            <h1>CompanyGPT</h1>
+            <div class="subtitle">Enhanced with Analytics & Visualization</div>
+        </div>
         <div style="width: 32px;"></div>
     </div>
     
     <div id="chat">
         <div class="message bot">
-            Hello! I'm ready to help.<br><br>
-            • Ask about company policies or uploaded documents<br>
-            • Ask for sales, revenue, or any data from the active database<br><br>
-            Use the sidebar to upload new documents or replace the database (.db file).
+            👋 Hello! I'm your enhanced data assistant with advanced capabilities:<br><br>
+            <strong>📊 Statistical Analysis:</strong> Deep insights, correlations, distributions<br>
+            <strong>📈 Interactive Visualizations:</strong> Line, bar, scatter, pie, and more<br>
+            <strong>📝 Document Search:</strong> Instant access to company policies<br>
+            <strong>🔧 Full CRUD Operations:</strong> Complete database control<br><br>
+            Try asking me to analyze data or create visualizations!
         </div>
     </div>
     
     <div id="input-area">
-        <input type="text" id="userInput" placeholder="Ask anything about documents or data..." autocomplete="off">
+        <div class="input-wrapper">
+            <input type="text" id="userInput" placeholder="Ask for analysis or visualizations..." autocomplete="off">
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
     </div>
 </div>
 
 <script>
 const chat = document.getElementById('chat');
 const input = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
 const sidebar = document.getElementById('sidebar');
 
 // Toggle sidebar
 function toggleSidebar() {
     sidebar.classList.toggle('hidden');
+}
+
+// Ask example query
+function askExample(query) {
+    input.value = query;
+    sendMessage();
 }
 
 // === DOCUMENT UPLOAD ===
@@ -174,15 +277,15 @@ function uploadDocument(file) {
     .then(r => r.json())
     .then(data => {
         if (data.success) {
-            status.innerHTML = `Uploaded: <strong>${file.name}</strong>`;
+            status.innerHTML = `✅ Uploaded: <strong>${file.name}</strong>`;
             status.className = 'status success';
         } else {
-            status.textContent = 'Upload failed: ' + (data.error || '');
+            status.textContent = '❌ Upload failed: ' + (data.error || '');
             status.className = 'status error';
         }
     })
     .catch(() => {
-        status.textContent = 'Upload failed';
+        status.textContent = '❌ Upload failed';
         status.className = 'status error';
     });
 }
@@ -219,43 +322,133 @@ function uploadDatabase(file) {
     .then(r => r.json())
     .then(data => {
         if (data.success) {
-            status.innerHTML = `Active: <strong>${file.name}</strong>`;
+            status.innerHTML = `✅ Active: <strong>${file.name}</strong>`;
             status.className = 'status success';
             document.getElementById('activeDbName').textContent = file.name;
         } else {
-            status.textContent = 'Failed: ' + + (data.error || 'Invalid file');
+            status.textContent = '❌ Failed: ' + (data.error || 'Invalid file');
             status.className = 'status error';
         }
     })
     .catch(err => {
-        status.textContent = 'Upload failed';
+        status.textContent = '❌ Upload failed';
         status.className = 'status error';
     });
 }
 
-// === CHAT ===
+// === CHAT WITH PROPER VISUALIZATION RENDERING ===
 input.addEventListener('keypress', e => {
-    if (e.key === 'Enter' && input.value.trim()) {
-        const msg = input.value.trim();
-        addMessage(msg, 'user');
-        input.value = '';
-
-        fetch('/chat', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({message: msg})
-        })
-        .then(r => r.json())
-        .then(data => addMessage(data.reply, 'bot'));
+    if (e.key === 'Enter' && input.value.trim() && !sendBtn.disabled) {
+        sendMessage();
     }
 });
 
-function addMessage(text, sender) {
+function sendMessage() {
+    const msg = input.value.trim();
+    if (!msg || sendBtn.disabled) return;
+    
+    addMessage(msg, 'user');
+    input.value = '';
+    
+    // Disable input while processing
+    sendBtn.disabled = true;
+    input.disabled = true;
+    
+    // Show loading message
+    const loadingDiv = document.createElement('div');
+    loadingDiv.className = 'message bot';
+    loadingDiv.innerHTML = '<span class="loading">Thinking</span>';
+    loadingDiv.id = 'loading-message';
+    chat.appendChild(loadingDiv);
+    chat.scrollTop = chat.scrollHeight;
+
+    fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: msg})
+    })
+    .then(r => r.json())
+    .then(data => {
+        // Remove loading message
+        const loading = document.getElementById('loading-message');
+        if (loading) loading.remove();
+        
+        console.log('Has visualization:', data.has_visualization);
+        console.log('Reply length:', data.reply.length);
+        
+        addMessage(data.reply, 'bot', data.has_visualization);
+        
+        // Re-enable input
+        sendBtn.disabled = false;
+        input.disabled = false;
+        input.focus();
+    })
+    .catch(err => {
+        const loading = document.getElementById('loading-message');
+        if (loading) loading.remove();
+        
+        console.error('Error:', err);
+        addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+        sendBtn.disabled = false;
+        input.disabled = false;
+        input.focus();
+    });
+}
+
+function addMessage(text, sender, hasVisualization = false) {
     const div = document.createElement('div');
     div.className = `message ${sender}`;
-    div.innerHTML = text.replace(/\n/g, '<br>');
+    
+    // CRITICAL: Direct HTML insertion for visualizations
+    if (hasVisualization || text.includes('plotly') || text.includes('<script')) {
+        console.log('Rendering as visualization');
+        // Insert HTML directly - this allows Plotly scripts to execute
+        div.innerHTML = text;
+        
+        // Force script execution for Plotly
+        const scripts = div.querySelectorAll('script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            // Copy all attributes
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            // Replace old script with new one to trigger execution
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+    } else {
+        // Regular text message
+        div.innerHTML = formatMessage(text);
+    }
+    
     chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
+    
+    // Additional: Trigger Plotly resize after a short delay
+    if (hasVisualization) {
+        setTimeout(() => {
+            if (window.Plotly) {
+                const plotlyDivs = div.querySelectorAll('.plotly-graph-div');
+                plotlyDivs.forEach(plotDiv => {
+                    window.Plotly.Plots.resize(plotDiv);
+                });
+            }
+        }, 100);
+    }
+}
+
+function formatMessage(text) {
+    // Check if it's JSON
+    try {
+        const parsed = JSON.parse(text);
+        return '<div class="stats-container"><pre>' + 
+               JSON.stringify(parsed, null, 2) + 
+               '</pre></div>';
+    } catch {
+        // Regular text with line breaks
+        return text.replace(/\n/g, '<br>');
+    }
 }
 </script>
 
