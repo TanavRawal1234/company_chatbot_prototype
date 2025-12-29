@@ -282,3 +282,590 @@
 2025-12-10 16:23:17 | INFO     | Query SUCCESS → 1 row(s) in 0.000s
 2025-12-10 16:23:19 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
 2025-12-10 16:23:19 | INFO     | 127.0.0.1 - - [10/Dec/2025 16:23:19] "POST /chat HTTP/1.1" 200 -
+2025-12-11 23:22:45 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-11 23:22:45 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-11 23:22:45 | INFO     |  * Restarting with stat
+2025-12-11 23:22:47 | WARNING  |  * Debugger is active!
+2025-12-11 23:22:48 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-11 23:22:51 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:22:51] "GET / HTTP/1.1" 200 -
+2025-12-11 23:22:52 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:22:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-11 23:27:30 | INFO     | Loading all indices.
+2025-12-11 23:27:30 | INFO     | Engine initialized: data/databases\company.db
+2025-12-11 23:27:33 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:27:34 | INFO     | Executing SQL → SELECT name FROM employees
+2025-12-11 23:27:34 | INFO     | Query SUCCESS → 6 row(s) in 0.003s
+2025-12-11 23:27:36 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:27:36 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:27:36] "POST /chat HTTP/1.1" 200 -
+2025-12-11 23:28:09 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:28:09] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2025-12-11 23:30:09 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-11 23:30:09 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-11 23:30:09 | INFO     |  * Restarting with stat
+2025-12-11 23:30:12 | WARNING  |  * Debugger is active!
+2025-12-11 23:30:12 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-11 23:30:12 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:30:12] "GET / HTTP/1.1" 200 -
+2025-12-11 23:30:36 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:30:36] "GET / HTTP/1.1" 200 -
+2025-12-11 23:31:30 | INFO     | Loading all indices.
+2025-12-11 23:31:30 | INFO     | Engine initialized: data/databases\company.db
+2025-12-11 23:31:30 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:31:30] "POST /upload_database HTTP/1.1" 200 -
+2025-12-11 23:32:08 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:32:08 | INFO     | Executing SQL → SELECT name FROM sqlite_master WHERE type='table' AND name LIKE '%sales%';
+2025-12-11 23:32:08 | INFO     | Query SUCCESS → 1 row(s) in 0.001s
+2025-12-11 23:32:11 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:32:11 | INFO     | Statistical analysis on 18200 rows, 11 columns
+2025-12-11 23:32:11 | ERROR    | Statistical analysis failed: unsupported operand type(s) for /: 'Timedelta' and 'Timestamp'
+2025-12-11 23:32:14 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:32:14 | INFO     | Executing SQL → PRAGMA table_info(sales);
+2025-12-11 23:32:14 | INFO     | Query SUCCESS → 11 row(s) in 0.001s
+2025-12-11 23:32:18 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:32:18 | INFO     | Statistical analysis on 18200 rows, 7 columns
+2025-12-11 23:32:18 | ERROR    | Statistical analysis failed: unsupported operand type(s) for /: 'Timedelta' and 'Timestamp'
+2025-12-11 23:32:20 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:32:20 | INFO     | Executing SQL → SELECT *, DATE(date) as formatted_date FROM sales
+2025-12-11 23:32:20 | INFO     | Query SUCCESS → 18200 row(s) in 0.000s
+2025-12-11 23:32:26 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:32:26] "POST /chat HTTP/1.1" 200 -
+2025-12-11 23:35:04 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-11 23:35:04 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-11 23:35:04 | INFO     |  * Restarting with stat
+2025-12-11 23:35:07 | WARNING  |  * Debugger is active!
+2025-12-11 23:35:07 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-11 23:35:22 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:35:22] "GET / HTTP/1.1" 200 -
+2025-12-11 23:35:23 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:35:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-11 23:35:41 | INFO     | Loading all indices.
+2025-12-11 23:35:42 | INFO     | Engine initialized: data/databases\company.db
+2025-12-11 23:35:42 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:35:42] "POST /upload_database HTTP/1.1" 200 -
+2025-12-11 23:36:25 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:36:25 | INFO     | Executing SQL → SELECT * FROM sales LIMIT 200
+2025-12-11 23:36:25 | INFO     | Query SUCCESS → 200 row(s) in 0.001s
+2025-12-11 23:36:28 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:36:28 | INFO     | Statistical analysis on 200 rows, 11 columns
+2025-12-11 23:36:28 | INFO     | Statistical analysis completed successfully
+2025-12-11 23:36:30 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-11 23:36:30 | INFO     | Retrying request to /chat/completions in 15.156000 seconds
+2025-12-11 23:37:06 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:37:06 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:37:06] "POST /chat HTTP/1.1" 200 -
+2025-12-11 23:38:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:38:09 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such table: sales_data
+[SQL: SELECT date, revenue FROM sales_data LIMIT 20]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-11 23:38:12 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:38:12 | INFO     | Executing SQL → SELECT name FROM sqlite_master WHERE type='table';
+2025-12-11 23:38:12 | INFO     | Query SUCCESS → 2 row(s) in 0.000s
+2025-12-11 23:38:14 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:38:14 | INFO     | Creating line visualization with 20 rows
+2025-12-11 23:38:17 | INFO     | Visualization created successfully: line
+2025-12-11 23:38:21 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-11 23:38:21 | INFO     | 127.0.0.1 - - [11/Dec/2025 23:38:21] "POST /chat HTTP/1.1" 200 -
+2025-12-12 22:51:47 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-12 22:51:47 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-12 22:51:47 | INFO     |  * Restarting with stat
+2025-12-12 22:51:50 | WARNING  |  * Debugger is active!
+2025-12-12 22:51:50 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-12 22:51:52 | INFO     | 127.0.0.1 - - [12/Dec/2025 22:51:52] "GET / HTTP/1.1" 200 -
+2025-12-12 22:51:52 | INFO     | 127.0.0.1 - - [12/Dec/2025 22:51:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-12 22:52:24 | INFO     | Loading all indices.
+2025-12-12 22:52:24 | INFO     | Engine initialized: data/databases\company.db
+2025-12-12 22:52:30 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 22:52:30 | INFO     | Executing SQL → PRAGMA table_info(sales)
+2025-12-12 22:52:30 | INFO     | Query SUCCESS → 11 row(s) in 0.003s
+2025-12-12 22:52:34 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 22:52:34 | INFO     | Creating line visualization with 50 rows
+2025-12-12 22:52:37 | INFO     | Visualization created successfully: line
+2025-12-12 22:52:40 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 22:52:40 | INFO     | 127.0.0.1 - - [12/Dec/2025 22:52:40] "POST /chat HTTP/1.1" 200 -
+2025-12-12 23:14:13 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-12 23:14:13 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-12 23:14:13 | INFO     |  * Restarting with stat
+2025-12-12 23:14:16 | WARNING  |  * Debugger is active!
+2025-12-12 23:14:16 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-12 23:14:20 | INFO     | 127.0.0.1 - - [12/Dec/2025 23:14:20] "GET / HTTP/1.1" 200 -
+2025-12-12 23:14:53 | INFO     | Loading all indices.
+2025-12-12 23:14:53 | INFO     | Engine initialized: data/databases\company.db
+2025-12-12 23:14:55 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 23:14:55 | INFO     | Executing SQL → SELECT date, sales FROM sales_data LIMIT 10
+2025-12-12 23:14:55 | ERROR    | SQL EXECUTION FAILED → (sqlite3.OperationalError) no such table: sales_data
+[SQL: SELECT date, sales FROM sales_data LIMIT 10]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-12 23:14:55 | ERROR    | Failed query → SELECT date, sales FROM sales_data LIMIT 10
+2025-12-12 23:14:57 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 23:14:57 | INFO     | Executing SQL → SELECT name FROM sqlite_master WHERE type='table'
+2025-12-12 23:14:57 | INFO     | Query SUCCESS → 2 row(s) in 0.013s
+2025-12-12 23:14:59 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 23:14:59 | INFO     | Executing SQL → SELECT date, sales_amount FROM sales LIMIT 10
+2025-12-12 23:14:59 | ERROR    | SQL EXECUTION FAILED → (sqlite3.OperationalError) no such column: sales_amount
+[SQL: SELECT date, sales_amount FROM sales LIMIT 10]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-12 23:14:59 | ERROR    | Failed query → SELECT date, sales_amount FROM sales LIMIT 10
+2025-12-12 23:15:01 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 23:15:01 | INFO     | Executing SQL → PRAGMA table_info(sales)
+2025-12-12 23:15:01 | INFO     | Query SUCCESS → 11 row(s) in 0.001s
+2025-12-12 23:15:02 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 23:15:02 | INFO     | Creating line visualization with 10 rows
+2025-12-12 23:15:03 | INFO     | Visualization created successfully: line
+2025-12-12 23:15:03 | INFO     | 127.0.0.1 - - [12/Dec/2025 23:15:03] "POST /chat HTTP/1.1" 200 -
+2025-12-13 15:56:10 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-13 15:56:10 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-13 15:56:10 | INFO     |  * Restarting with stat
+2025-12-13 15:56:14 | WARNING  |  * Debugger is active!
+2025-12-13 15:56:14 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-13 15:58:20 | INFO     | 127.0.0.1 - - [13/Dec/2025 15:58:20] "GET / HTTP/1.1" 200 -
+2025-12-13 15:58:43 | INFO     | Loading all indices.
+2025-12-13 15:58:43 | INFO     | Engine initialized: data/databases\company.db
+2025-12-13 15:58:46 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 15:58:46 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such table: sales_data
+[SQL: SELECT date, sales FROM sales_data LIMIT 100]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-13 15:58:47 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 15:58:47 | INFO     | Executing SQL → SELECT name FROM sqlite_master WHERE type='table';
+2025-12-13 15:58:47 | INFO     | Query SUCCESS → 2 row(s) in 0.001s
+2025-12-13 15:58:49 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 15:58:49 | INFO     | Executing SQL → PRAGMA table_info(sales);
+2025-12-13 15:58:49 | INFO     | Query SUCCESS → 11 row(s) in 0.000s
+2025-12-13 15:58:52 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 15:58:52 | INFO     | Creating line visualization with 100 rows
+2025-12-13 15:58:55 | INFO     | Visualization created successfully: line
+2025-12-13 15:58:58 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 15:58:58 | INFO     | 127.0.0.1 - - [13/Dec/2025 15:58:58] "POST /chat HTTP/1.1" 200 -
+2025-12-13 16:12:30 | INFO     |  * Detected change in 'C:\\Users\\tanav\\OneDrive\\Desktop\\company_chatbot_prototype\\rag_agent.py', reloading
+2025-12-13 16:12:31 | INFO     |  * Restarting with stat
+2025-12-13 16:12:34 | WARNING  |  * Debugger is active!
+2025-12-13 16:12:34 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-13 16:31:34 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-13 16:31:34 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-13 16:31:34 | INFO     |  * Restarting with stat
+2025-12-13 16:31:36 | WARNING  |  * Debugger is active!
+2025-12-13 16:31:36 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-13 16:31:42 | INFO     | 127.0.0.1 - - [13/Dec/2025 16:31:42] "GET / HTTP/1.1" 200 -
+2025-12-13 16:32:12 | INFO     | Loading all indices.
+2025-12-13 16:32:12 | INFO     | Engine initialized: data/databases\company.db
+2025-12-13 16:32:14 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:32:14 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such table: sales_data
+[SQL: SELECT date, sales FROM sales_data LIMIT 100]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-13 16:32:16 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:32:16 | INFO     | Executing SQL → SELECT name FROM sqlite_master WHERE type='table';
+2025-12-13 16:32:16 | INFO     | Query SUCCESS → 2 row(s) in 0.002s
+2025-12-13 16:32:19 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:32:19 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such column: sales
+[SQL: SELECT date, sales FROM sales LIMIT 100]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-13 16:32:20 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:32:20 | INFO     | Executing SQL → PRAGMA table_info(sales);
+2025-12-13 16:32:20 | INFO     | Query SUCCESS → 11 row(s) in 0.000s
+2025-12-13 16:32:22 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:32:22 | INFO     | Creating line visualization with 100 rows
+2025-12-13 16:32:23 | INFO     | Visualization created successfully: line
+2025-12-13 16:32:23 | INFO     | HTML length: 10624 characters
+2025-12-13 16:32:23 | INFO     | 127.0.0.1 - - [13/Dec/2025 16:32:23] "POST /chat HTTP/1.1" 200 -
+2025-12-13 16:35:44 | INFO     |  * Detected change in 'C:\\Users\\tanav\\OneDrive\\Desktop\\company_chatbot_prototype\\rag_agent.py', reloading
+2025-12-13 16:35:44 | INFO     |  * Restarting with stat
+2025-12-13 16:35:47 | WARNING  |  * Debugger is active!
+2025-12-13 16:35:47 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-13 16:36:06 | INFO     |  * Detected change in 'C:\\Users\\tanav\\OneDrive\\Desktop\\company_chatbot_prototype\\rag_agent.py', reloading
+2025-12-13 16:36:07 | INFO     |  * Restarting with stat
+2025-12-13 16:36:10 | WARNING  |  * Debugger is active!
+2025-12-13 16:36:10 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-13 16:47:01 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-13 16:47:01 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-13 16:47:01 | INFO     |  * Restarting with stat
+2025-12-13 16:47:04 | WARNING  |  * Debugger is active!
+2025-12-13 16:47:04 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-13 16:47:05 | INFO     | 127.0.0.1 - - [13/Dec/2025 16:47:05] "GET / HTTP/1.1" 200 -
+2025-12-13 16:48:43 | INFO     | Loading all indices.
+2025-12-13 16:48:43 | INFO     | Engine initialized: data/databases\company.db
+2025-12-13 16:48:55 | INFO     | Retrying request to /chat/completions in 0.797030 seconds
+2025-12-13 16:49:07 | INFO     | Retrying request to /chat/completions in 1.615699 seconds
+2025-12-13 16:49:08 | INFO     | Retrying request to /chat/completions in 3.912051 seconds
+2025-12-13 16:49:12 | WARNING  | Retrying llama_index.llms.openai.base.OpenAI._chat in 0.9485985916889293 seconds as it raised APIConnectionError: Connection error..
+2025-12-13 16:49:13 | INFO     | Retrying request to /chat/completions in 0.932915 seconds
+2025-12-13 16:49:19 | INFO     | Retrying request to /chat/completions in 1.684429 seconds
+2025-12-13 16:49:22 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:49:22 | INFO     | Executing SQL → SELECT * FROM sales LIMIT 10
+2025-12-13 16:49:22 | INFO     | Query SUCCESS → 10 row(s) in 0.001s
+2025-12-13 16:49:25 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:49:25 | INFO     | Creating line visualization with 10 rows
+2025-12-13 16:49:25 | INFO     | Visualization created successfully: line
+2025-12-13 16:49:25 | INFO     | HTML length: 8447 characters
+2025-12-13 16:49:27 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:49:27 | WARNING  | Visualization HTML was created but not included in agent's reply. Adding it now.
+2025-12-13 16:49:27 | INFO     | 127.0.0.1 - - [13/Dec/2025 16:49:27] "POST /chat HTTP/1.1" 200 -
+2025-12-13 16:50:20 | INFO     | Retrying request to /chat/completions in 0.819939 seconds
+2025-12-13 16:50:23 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:50:23 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such column: total_revenue
+[SQL: SELECT date, total_revenue FROM sales LIMIT 10]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-13 16:50:25 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:50:25 | INFO     | Executing SQL → PRAGMA table_info(sales)
+2025-12-13 16:50:25 | INFO     | Query SUCCESS → 11 row(s) in 0.000s
+2025-12-13 16:50:27 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:50:27 | INFO     | Creating line visualization with 10 rows
+2025-12-13 16:50:27 | INFO     | Visualization created successfully: line
+2025-12-13 16:50:27 | INFO     | HTML length: 8440 characters
+2025-12-13 16:50:46 | INFO     | Retrying request to /chat/completions in 0.758385 seconds
+2025-12-13 16:51:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 16:51:09 | WARNING  | Visualization HTML was created but not included in agent's reply. Adding it now.
+2025-12-13 16:51:09 | INFO     | 127.0.0.1 - - [13/Dec/2025 16:51:09] "POST /chat HTTP/1.1" 200 -
+2025-12-13 18:44:03 | INFO     | 127.0.0.1 - - [13/Dec/2025 18:44:03] "[35m[1mPOST /upload_database HTTP/1.1[0m" 500 -
+2025-12-13 18:46:16 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 18:46:16 | INFO     | Statistical analysis on 18200 rows, 11 columns
+2025-12-13 18:46:16 | INFO     | Statistical analysis completed successfully
+2025-12-13 18:46:21 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-13 18:46:21 | INFO     | 127.0.0.1 - - [13/Dec/2025 18:46:21] "POST /chat HTTP/1.1" 200 -
+2025-12-14 18:34:29 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-14 18:34:29 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-14 18:34:29 | INFO     |  * Restarting with stat
+2025-12-14 18:34:31 | WARNING  |  * Debugger is active!
+2025-12-14 18:34:31 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-14 18:34:44 | INFO     | 127.0.0.1 - - [14/Dec/2025 18:34:44] "GET / HTTP/1.1" 200 -
+2025-12-14 18:34:45 | INFO     | 127.0.0.1 - - [14/Dec/2025 18:34:45] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-14 18:35:20 | INFO     | Loading all indices.
+2025-12-14 18:35:20 | INFO     | Engine initialized: data/databases\company.db
+2025-12-14 18:35:23 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:35:23 | ERROR    | Statistical analysis failed: (sqlite3.OperationalError) no such table: financials
+[SQL: SELECT revenue, expenses FROM financials]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-14 18:35:25 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:35:25 | INFO     | Executing SQL → SELECT name FROM sqlite_master WHERE type='table';
+2025-12-14 18:35:25 | INFO     | Query SUCCESS → 2 row(s) in 0.001s
+2025-12-14 18:35:28 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:35:28 | INFO     | Executing SQL → PRAGMA table_info(sales);
+2025-12-14 18:35:28 | INFO     | Query SUCCESS → 11 row(s) in 0.000s
+2025-12-14 18:35:30 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:35:30 | INFO     | Statistical analysis on 18200 rows, 2 columns
+2025-12-14 18:35:30 | INFO     | Statistical analysis completed successfully
+2025-12-14 18:35:32 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:35:32 | INFO     | 127.0.0.1 - - [14/Dec/2025 18:35:32] "POST /chat HTTP/1.1" 200 -
+2025-12-14 18:46:46 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:46:46 | ERROR    | Statistical analysis failed: (sqlite3.OperationalError) no such table: financials
+[SQL: SELECT revenue, expenses FROM financials]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-14 18:46:47 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:46:47 | INFO     | Executing SQL → SELECT name FROM sqlite_master WHERE type='table';
+2025-12-14 18:46:47 | INFO     | Query SUCCESS → 2 row(s) in 0.000s
+2025-12-14 18:46:48 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:46:48 | INFO     | Executing SQL → PRAGMA table_info(sales);
+2025-12-14 18:46:48 | INFO     | Query SUCCESS → 11 row(s) in 0.000s
+2025-12-14 18:46:50 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:46:50 | INFO     | Statistical analysis on 18200 rows, 2 columns
+2025-12-14 18:46:50 | INFO     | Statistical analysis completed successfully
+2025-12-14 18:46:54 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:46:54 | INFO     | 127.0.0.1 - - [14/Dec/2025 18:46:54] "POST /chat HTTP/1.1" 200 -
+2025-12-14 18:55:53 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:55:53 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such column: product_name
+[SQL: SELECT product_name, SUM(revenue) as total_revenue FROM sales GROUP BY product_name ORDER BY total_revenue DESC LIMIT 10]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-14 18:55:55 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:55:55 | INFO     | Executing SQL → PRAGMA table_info(sales)
+2025-12-14 18:55:55 | INFO     | Query SUCCESS → 11 row(s) in 0.000s
+2025-12-14 18:55:57 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:55:57 | INFO     | Creating bar visualization with 5 rows
+2025-12-14 18:56:00 | INFO     | Visualization created successfully: bar
+2025-12-14 18:56:00 | INFO     | HTML length: 8362 characters
+2025-12-14 18:56:02 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:56:02 | WARNING  | Visualization HTML was created but not included in agent's reply. Adding it now.
+2025-12-14 18:56:02 | INFO     | 127.0.0.1 - - [14/Dec/2025 18:56:02] "POST /chat HTTP/1.1" 200 -
+2025-12-14 18:56:29 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:56:29 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such column: product_name
+[SQL: SELECT product_name, SUM(revenue) as total_revenue FROM sales GROUP BY product_name ORDER BY total_revenue DESC LIMIT 10]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-14 18:56:31 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:56:31 | INFO     | Executing SQL → PRAGMA table_info(sales)
+2025-12-14 18:56:31 | INFO     | Query SUCCESS → 11 row(s) in 0.000s
+2025-12-14 18:56:32 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:56:32 | INFO     | Creating bar visualization with 5 rows
+2025-12-14 18:56:33 | INFO     | Visualization created successfully: bar
+2025-12-14 18:56:33 | INFO     | HTML length: 8362 characters
+2025-12-14 18:56:35 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-14 18:56:35 | WARNING  | Visualization HTML was created but not included in agent's reply. Adding it now.
+2025-12-14 18:56:35 | INFO     | 127.0.0.1 - - [14/Dec/2025 18:56:35] "POST /chat HTTP/1.1" 200 -
+2025-12-19 15:47:13 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-19 15:47:13 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-19 15:47:13 | INFO     |  * Restarting with stat
+2025-12-19 15:47:16 | WARNING  |  * Debugger is active!
+2025-12-19 15:47:16 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-19 15:47:26 | INFO     | 127.0.0.1 - - [19/Dec/2025 15:47:26] "GET / HTTP/1.1" 200 -
+2025-12-19 15:47:26 | INFO     | 127.0.0.1 - - [19/Dec/2025 15:47:26] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-19 15:47:47 | INFO     | Loading existing vector index from disk...
+2025-12-19 15:47:47 | INFO     | Loading all indices.
+2025-12-19 15:47:47 | INFO     | Vector index loaded successfully
+2025-12-19 15:47:47 | INFO     | Schema cache MISS - loading schema for data/databases\company.db
+2025-12-19 15:47:47 | INFO     | Schema cached for data/databases\company.db: 1 tables
+2025-12-19 15:47:47 | INFO     | Engine initialized: data/databases\company.db
+2025-12-19 15:47:47 | INFO     | DocsAgent built
+2025-12-19 15:47:47 | INFO     | SQLAgent built
+2025-12-19 15:47:47 | INFO     | AnalyticsAgent built
+2025-12-19 15:47:47 | INFO     | VizAgent built
+2025-12-19 15:47:47 | INFO     | OrchestratorAgent built
+2025-12-19 15:47:47 | INFO     | All agents rebuilt successfully
+2025-12-19 15:47:50 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-19 15:47:53 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-19 15:47:53 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-19 15:47:57 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-19 15:48:00 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:00 | INFO     | Retrying request to /chat/completions in 0.848674 seconds
+2025-12-19 15:48:02 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:02 | INFO     | Retrying request to /chat/completions in 1.919909 seconds
+2025-12-19 15:48:05 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:05 | INFO     | Retrying request to /chat/completions in 3.723495 seconds
+2025-12-19 15:48:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:09 | WARNING  | Retrying llama_index.llms.openai.base.OpenAI._chat in 0.8375691340460858 seconds as it raised RateLimitError: Error code: 429 - {'error': {'message': 'Request too large for gpt-4o in organization org-AQl3yL7S29wDUr68JJRRaJ4a on tokens per min (TPM): Limit 30000, Requested 57847. The input or output tokens must be reduced in order to run successfully. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}.
+2025-12-19 15:48:11 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:11 | INFO     | Retrying request to /chat/completions in 0.913637 seconds
+2025-12-19 15:48:13 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:13 | INFO     | Retrying request to /chat/completions in 1.960738 seconds
+2025-12-19 15:48:17 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:17 | INFO     | Retrying request to /chat/completions in 3.264102 seconds
+2025-12-19 15:48:21 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-19 15:48:21 | WARNING  | Retrying llama_index.llms.openai.base.OpenAI._chat in 1.7820727907576415 seconds as it raised RateLimitError: Error code: 429 - {'error': {'message': 'Request too large for gpt-4o in organization org-AQl3yL7S29wDUr68JJRRaJ4a on tokens per min (TPM): Limit 30000, Requested 57847. The input or output tokens must be reduced in order to run successfully. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}.
+2025-12-20 12:51:17 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-20 12:51:17 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-20 12:51:17 | INFO     |  * Restarting with stat
+2025-12-20 12:51:20 | WARNING  |  * Debugger is active!
+2025-12-20 12:51:20 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-20 12:52:03 | INFO     | 127.0.0.1 - - [20/Dec/2025 12:52:03] "GET / HTTP/1.1" 200 -
+2025-12-20 12:52:03 | INFO     | 127.0.0.1 - - [20/Dec/2025 12:52:03] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-20 12:52:14 | INFO     | Loading existing vector index from disk...
+2025-12-20 12:52:14 | INFO     | Loading all indices.
+2025-12-20 12:52:14 | INFO     | Vector index loaded successfully
+2025-12-20 12:52:14 | INFO     | Schema cache MISS - loading schema for data/databases\company.db
+2025-12-20 12:52:14 | INFO     | Schema cached for data/databases\company.db: 1 tables
+2025-12-20 12:52:14 | INFO     | Engine initialized: data/databases\company.db
+2025-12-20 12:52:14 | INFO     | DocsAgent built
+2025-12-20 12:52:14 | INFO     | SQLAgent built
+2025-12-20 12:52:14 | INFO     | AnalyticsAgent built
+2025-12-20 12:52:14 | INFO     | VizAgent built
+2025-12-20 12:52:14 | INFO     | OrchestratorAgent built
+2025-12-20 12:52:14 | INFO     | All agents rebuilt successfully
+2025-12-20 12:52:17 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:52:17 | INFO     | 127.0.0.1 - - [20/Dec/2025 12:52:17] "POST /chat HTTP/1.1" 200 -
+2025-12-20 12:52:42 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:52:43 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:52:45 | INFO     | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-12-20 12:52:48 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:52:50 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:52:52 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:52:52 | INFO     | 127.0.0.1 - - [20/Dec/2025 12:52:52] "POST /chat HTTP/1.1" 200 -
+2025-12-20 12:55:02 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:55:03 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:55:03 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 12:55:05 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:55:08 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:55:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:55:12 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 12:55:12 | INFO     | 127.0.0.1 - - [20/Dec/2025 12:55:12] "POST /chat HTTP/1.1" 200 -
+2025-12-20 12:57:14 | INFO     |  * Detected change in 'C:\\Users\\tanav\\OneDrive\\Desktop\\company_chatbot_prototype\\multiple_agent.py', reloading
+2025-12-20 12:57:14 | INFO     |  * Restarting with stat
+2025-12-20 12:57:17 | WARNING  |  * Debugger is active!
+2025-12-20 12:57:17 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-20 13:02:03 | INFO     | Loading existing vector index from disk...
+2025-12-20 13:02:03 | INFO     | Loading all indices.
+2025-12-20 13:02:03 | INFO     | Vector index loaded successfully
+2025-12-20 13:02:03 | INFO     | Schema cache MISS - loading schema for data/databases\company.db
+2025-12-20 13:02:03 | INFO     | Schema cached for data/databases\company.db: 1 tables
+2025-12-20 13:02:03 | INFO     | Engine initialized: data/databases\company.db
+2025-12-20 13:02:03 | INFO     | DocsAgent built
+2025-12-20 13:02:03 | INFO     | SQLAgent built
+2025-12-20 13:02:03 | INFO     | AnalyticsAgent built
+2025-12-20 13:02:03 | INFO     | VizAgent built
+2025-12-20 13:02:03 | INFO     | OrchestratorAgent built
+2025-12-20 13:02:03 | INFO     | All agents rebuilt successfully
+2025-12-20 13:02:05 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:06 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:06 | ERROR    | Statistical analysis failed: (sqlite3.OperationalError) no such table: sales_data_sample
+[SQL: SELECT * FROM sales_data_sample]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-20 13:02:08 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:10 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:10 | ERROR    | Statistical analysis failed: (sqlite3.OperationalError) near "SYSTEM": syntax error
+[SQL: SELECT * FROM sales_data TABLESAMPLE SYSTEM (5);]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-20 13:02:12 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:12 | ERROR    | Statistical analysis failed: (sqlite3.OperationalError) no such table: sales_data
+[SQL: SELECT * FROM sales_data ORDER BY RANDOM() LIMIT (SELECT COUNT(*) * 0.05 FROM sales_data);]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-20 13:02:13 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:15 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:02:15 | INFO     | 127.0.0.1 - - [20/Dec/2025 13:02:15] "POST /chat HTTP/1.1" 200 -
+2025-12-20 13:03:34 | INFO     |  * Detected change in 'C:\\Users\\tanav\\OneDrive\\Desktop\\company_chatbot_prototype\\multiple_agent.py', reloading
+2025-12-20 13:03:35 | INFO     |  * Restarting with stat
+2025-12-20 13:03:38 | WARNING  |  * Debugger is active!
+2025-12-20 13:03:38 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-20 13:18:31 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-20 13:18:31 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-20 13:18:31 | INFO     |  * Restarting with stat
+2025-12-20 13:18:34 | WARNING  |  * Debugger is active!
+2025-12-20 13:18:34 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-20 13:18:35 | INFO     | 127.0.0.1 - - [20/Dec/2025 13:18:35] "GET / HTTP/1.1" 200 -
+2025-12-20 13:18:35 | INFO     | 127.0.0.1 - - [20/Dec/2025 13:18:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-20 13:19:02 | INFO     | Loading existing vector index from disk...
+2025-12-20 13:19:02 | INFO     | Loading all indices.
+2025-12-20 13:19:02 | INFO     | Vector index loaded successfully
+2025-12-20 13:19:02 | INFO     | Schema cache MISS - loading schema for data/databases\company.db
+2025-12-20 13:19:02 | INFO     | Schema cached for data/databases\company.db: 1 tables
+2025-12-20 13:19:02 | INFO     | Engine initialized: data/databases\company.db
+2025-12-20 13:19:02 | INFO     | DocsAgent built
+2025-12-20 13:19:02 | INFO     | SQLAgent built
+2025-12-20 13:19:02 | INFO     | AnalyticsAgent built
+2025-12-20 13:19:02 | INFO     | VizAgent built
+2025-12-20 13:19:02 | INFO     | OrchestratorAgent built
+2025-12-20 13:19:02 | INFO     | All agents rebuilt successfully
+2025-12-20 13:19:04 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:06 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:06 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:19:07 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:11 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:11 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:19:12 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:14 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:15 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:15 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:19:16 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:17 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:18 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:19 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:19 | INFO     | 127.0.0.1 - - [20/Dec/2025 13:19:19] "POST /chat HTTP/1.1" 200 -
+2025-12-20 13:19:48 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:49 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:49 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:19:51 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:53 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:55 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:55 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:19:57 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:58 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:59 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:19:59 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:20:01 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:04 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:06 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:06 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:20:08 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:10 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:11 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:11 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:20:12 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:15 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:16 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:16 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:20:18 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:21 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:22 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:22 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:20:24 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:26 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:27 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:27 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-20 13:20:29 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:30 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:32 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-20 13:20:32 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-21 08:37:55 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-21 08:37:55 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-21 08:37:55 | INFO     |  * Restarting with stat
+2025-12-21 08:37:58 | WARNING  |  * Debugger is active!
+2025-12-21 08:37:58 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-21 08:38:06 | INFO     | 127.0.0.1 - - [21/Dec/2025 08:38:06] "GET / HTTP/1.1" 200 -
+2025-12-21 08:38:07 | INFO     | 127.0.0.1 - - [21/Dec/2025 08:38:07] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-21 08:40:50 | INFO     | Loading existing vector index from disk...
+2025-12-21 08:40:50 | INFO     | Loading all indices.
+2025-12-21 08:40:50 | INFO     | Vector index loaded successfully
+2025-12-21 08:40:51 | INFO     | Schema cache MISS - loading schema for data/databases\company.db
+2025-12-21 08:40:51 | INFO     | Schema cached for data/databases\company.db: 1 tables
+2025-12-21 08:40:51 | INFO     | Engine initialized: data/databases\company.db
+2025-12-21 08:40:51 | INFO     | DocsAgent built
+2025-12-21 08:40:51 | INFO     | SQLAgent built
+2025-12-21 08:40:51 | INFO     | AnalyticsAgent built
+2025-12-21 08:40:51 | INFO     | VizAgent built
+2025-12-21 08:40:51 | INFO     | OrchestratorAgent built
+2025-12-21 08:40:51 | INFO     | All agents rebuilt successfully
+2025-12-21 08:40:54 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:40:56 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:40:56 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-21 08:40:59 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:01 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:03 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:04 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:06 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:06 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-21 08:41:08 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:10 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:12 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:12 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-21 08:41:13 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:15 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:16 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 08:41:16 | INFO     | > Table desc str: Table 'sales' has columns: id (INTEGER), date (TEXT), product_category (TEXT), units_sold (INTEGER), unit_price (REAL), revenue (REAL), cost_per_unit (REAL), total_cost (REAL), profit (REAL), region (TEXT), promotion (INTEGER), .
+2025-12-21 08:41:19 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:01:03 | INFO     | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-21 09:01:03 | INFO     | [33mPress CTRL+C to quit[0m
+2025-12-21 09:01:03 | INFO     |  * Restarting with stat
+2025-12-21 09:01:06 | WARNING  |  * Debugger is active!
+2025-12-21 09:01:06 | INFO     |  * Debugger PIN: 980-287-474
+2025-12-21 09:01:07 | INFO     | 127.0.0.1 - - [21/Dec/2025 09:01:07] "GET / HTTP/1.1" 200 -
+2025-12-21 09:01:42 | INFO     | Loading existing vector index from disk...
+2025-12-21 09:01:42 | INFO     | Loading all indices.
+2025-12-21 09:01:42 | INFO     | Vector index loaded successfully
+2025-12-21 09:01:42 | INFO     | Schema cache MISS - loading schema for data/databases\company.db
+2025-12-21 09:01:42 | INFO     | Schema cached for data/databases\company.db: 1 tables
+2025-12-21 09:01:42 | INFO     | Engine initialized: data/databases\company.db
+2025-12-21 09:01:42 | INFO     | DocsAgent built
+2025-12-21 09:01:42 | INFO     | SQLAgent built
+2025-12-21 09:01:42 | INFO     | AnalyticsAgent built
+2025-12-21 09:01:42 | INFO     | VizAgent built
+2025-12-21 09:01:42 | INFO     | OrchestratorAgent built
+2025-12-21 09:01:42 | INFO     | All agents rebuilt successfully
+2025-12-21 09:01:43 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:01:45 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:01:46 | INFO     | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-12-21 09:01:49 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:01:50 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:01:53 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:01:53 | INFO     | 127.0.0.1 - - [21/Dec/2025 09:01:53] "POST /chat HTTP/1.1" 200 -
+2025-12-21 09:02:42 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:02:43 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:02:43 | INFO     | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-12-21 09:02:46 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:02:49 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:02:52 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:02:52 | INFO     | 127.0.0.1 - - [21/Dec/2025 09:02:52] "POST /chat HTTP/1.1" 200 -
+2025-12-21 09:05:30 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:05:31 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:05:31 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such table: sales_data_sample
+[SQL: SELECT date, sales FROM sales_data_sample ORDER BY date]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-21 09:05:33 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:05:33 | INFO     | Creating line visualization with 5 rows
+2025-12-21 09:05:36 | INFO     | Visualization created: line
+2025-12-21 09:05:38 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:05:39 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:05:39 | WARNING  | Adding missing visualization HTML to response
+2025-12-21 09:05:39 | INFO     | 127.0.0.1 - - [21/Dec/2025 09:05:39] "POST /chat HTTP/1.1" 200 -
+2025-12-21 09:06:14 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:06:15 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:06:15 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such table: sales_data
+[SQL: SELECT date, sales FROM sales_data WHERE date BETWEEN '2023-01-01' AND '2023-05-31']
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-21 09:06:17 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:06:18 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:06:20 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:06:20 | ERROR    | Visualization creation failed: (sqlite3.OperationalError) no such table: sales_data
+[SQL: SELECT month, sales FROM sales_data WHERE month BETWEEN '2023-01-01' AND '2023-05-31']
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-21 09:06:21 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:06:23 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-21 09:06:23 | INFO     | 127.0.0.1 - - [21/Dec/2025 09:06:23] "POST /chat HTTP/1.1" 200 -

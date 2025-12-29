@@ -399,43 +399,111 @@ function addMessage(text, sender, hasVisualization = false) {
     const div = document.createElement('div');
     div.className = `message ${sender}`;
     
-    // CRITICAL: Direct HTML insertion for visualizations
-    if (hasVisualization || text.includes('plotly') || text.includes('<script')) {
-        console.log('Rendering as visualization');
-        // Insert HTML directly - this allows Plotly scripts to execute
-        div.innerHTML = text;
+    // Check if message contains visualization HTML
+    const containsPlotly = text.includes('plotly') || text.includes('plotly-graph-div') || text.includes('<script');
+    
+    if (hasVisualization || containsPlotly) {
+        console.log('Rendering visualization message');
         
-        // Force script execution for Plotly
-        const scripts = div.querySelectorAll('script');
-        scripts.forEach(oldScript => {
-            const newScript = document.createElement('script');
-            // Copy all attributes
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
+        // For bot messages with visualizations, don't use the rounded message style
+        // Create a wrapper that allows full-width charts
+        const wrapper = document.createElement('div');
+        wrapper.style.width = '100%';
+        wrapper.style.maxWidth = '95%';
+        wrapper.style.margin = '15px 0';
+        
+        // Extract text before visualization
+        const plotlyMatch = text.match(/(.*?)(<div>.*?<\/div>\s*$)/s);
+        
+        if (plotlyMatch) {
+            const textPart = plotlyMatch[1].trim();
+            const htmlPart = plotlyMatch[2];
+            
+            // Add text part if exists
+            if (textPart) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'message bot';
+                textDiv.innerHTML = textPart.replace(/\n/g, '<br>');
+                chat.appendChild(textDiv);
+            }
+            
+            // Add visualization part in a special container
+            const vizDiv = document.createElement('div');
+            vizDiv.className = 'visualization-container';
+            vizDiv.innerHTML = htmlPart;
+            
+            // Execute scripts
+            const scripts = vizDiv.querySelectorAll('script');
+            scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                Array.from(oldScript.attributes).forEach(attr => {
+                    newScript.setAttribute(attr.name, attr.value);
+                });
+                
+                // For inline scripts
+                if (oldScript.textContent) {
+                    newScript.textContent = oldScript.textContent;
+                }
+                
+                // For external scripts
+                if (oldScript.src) {
+                    newScript.src = oldScript.src;
+                }
+                
+                document.body.appendChild(newScript);
+                
+                // Clean up after execution
+                setTimeout(() => {
+                    if (newScript.parentNode === document.body) {
+                        document.body.removeChild(newScript);
+                    }
+                }, 100);
             });
-            newScript.textContent = oldScript.textContent;
-            // Replace old script with new one to trigger execution
-            oldScript.parentNode.replaceChild(newScript, oldScript);
-        });
+            
+            chat.appendChild(vizDiv);
+        } else {
+            // Fallback: render entire message
+            div.innerHTML = text;
+            
+            // Execute scripts
+            const scripts = div.querySelectorAll('script');
+            scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                Array.from(oldScript.attributes).forEach(attr => {
+                    newScript.setAttribute(attr.name, attr.value);
+                });
+                newScript.textContent = oldScript.textContent;
+                document.body.appendChild(newScript);
+                setTimeout(() => {
+                    if (newScript.parentNode === document.body) {
+                        document.body.removeChild(newScript);
+                    }
+                }, 100);
+            });
+            
+            chat.appendChild(div);
+        }
     } else {
         // Regular text message
         div.innerHTML = formatMessage(text);
+        chat.appendChild(div);
     }
     
-    chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
     
-    // Additional: Trigger Plotly resize after a short delay
-    if (hasVisualization) {
-        setTimeout(() => {
-            if (window.Plotly) {
-                const plotlyDivs = div.querySelectorAll('.plotly-graph-div');
-                plotlyDivs.forEach(plotDiv => {
+    // Force Plotly resize after render
+    setTimeout(() => {
+        if (window.Plotly) {
+            const plotlyDivs = document.querySelectorAll('.plotly-graph-div');
+            plotlyDivs.forEach(plotDiv => {
+                try {
                     window.Plotly.Plots.resize(plotDiv);
-                });
-            }
-        }, 100);
-    }
+                } catch (e) {
+                    console.log('Plotly resize skipped:', e);
+                }
+            });
+        }
+    }, 200);
 }
 
 function formatMessage(text) {
